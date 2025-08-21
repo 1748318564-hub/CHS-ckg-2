@@ -9,7 +9,7 @@ from chs_sdk.modules.control.pid_controller import PIDController
 from chs_sdk.modules.modeling.control_structure_models import SluiceGate
 from water_system_sdk.docs.guide.source.project_utils import EulerMethod, ModelAgent, LevelSensor
 
-def run_simulation():
+def run_simulation(output_path='ch06_simulation_result.png'):
     """
     This script demonstrates a more realistic control loop involving a sensor,
     a PID controller, an actuator, and a physical gate model to control
@@ -23,7 +23,7 @@ def run_simulation():
         agent_id='MyReservoir',
         model_class=FirstOrderInertiaModel,
         initial_storage=5.0,
-        time_constant=1000.0,
+        time_constant=200.0,
         solver_class=EulerMethod,
         dt=1.0)
     host.add_agent(
@@ -44,8 +44,8 @@ def run_simulation():
         agent_id='GatePID',
         model_class=PIDController,
         set_point=10.0,
-        Kp=0.8,
-        Ki=0.05,
+        Kp=2.0,
+        Ki=0.1,
         Kd=0.2,
         output_min=0.0,
         output_max=1.0)
@@ -65,7 +65,7 @@ def run_simulation():
 
 
     # 3. 运行
-    num_steps = 1000
+    num_steps = 2000
     dt = 1.0
     results = []
     host.start(time_step=dt)
@@ -108,6 +108,7 @@ def run_simulation():
     ax2b.legend(loc='upper right')
 
     plt.tight_layout()
+    plt.savefig(output_path)
     plt.show()
 
 if __name__ == "__main__":
