@@ -1,0 +1,13 @@
+pandas
+matplotlib
+scipy
+pykrige
+numpy
+cvxpy
+osqp
+numba
+PyYAML
+meshio
+pytest
+loguru
+pydantic
